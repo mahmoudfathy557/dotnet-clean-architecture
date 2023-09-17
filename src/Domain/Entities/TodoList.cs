@@ -1,6 +1,6 @@
 ﻿namespace dotnet_clean_architecture.Domain.Entities;
 
-public class TodoList : BaseAuditableEntity
+public sealed class TodoList : BaseAuditableEntity
 {
     public string? Title { get; set; }
 

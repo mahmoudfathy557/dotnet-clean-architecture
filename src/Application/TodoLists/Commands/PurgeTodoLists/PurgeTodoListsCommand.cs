@@ -6,9 +6,9 @@ namespace dotnet_clean_architecture.Application.TodoLists.Commands.PurgeTodoList
 
 [Authorize(Roles = "Administrator")]
 [Authorize(Policy = "CanPurge")]
-public record PurgeTodoListsCommand : IRequest;
+public sealed record PurgeTodoListsCommand : IRequest;
 
-public class PurgeTodoListsCommandHandler : IRequestHandler<PurgeTodoListsCommand>
+internal sealed class PurgeTodoListsCommandHandler : IRequestHandler<PurgeTodoListsCommand>
 {
     private readonly IApplicationDbContext _context;
 
@@ -17,12 +17,10 @@ public class PurgeTodoListsCommandHandler : IRequestHandler<PurgeTodoListsComman
         _context = context;
     }
 
-    public async Task<Unit> Handle(PurgeTodoListsCommand request, CancellationToken cancellationToken)
+    public async Task Handle(PurgeTodoListsCommand request, CancellationToken cancellationToken)
     {
         _context.TodoLists.RemoveRange(_context.TodoLists);
 
         await _context.SaveChangesAsync(cancellationToken);
-
-        return Unit.Value;
     }
 }

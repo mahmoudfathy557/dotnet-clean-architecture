@@ -10,8 +10,13 @@ using Microsoft.AspNetCore.Mvc;
 namespace dotnet_clean_architecture.WebUI.Controllers;
 
 [Authorize]
-public class TodoItemsController : ApiControllerBase
+public sealed class TodoItemsController : ApiControllerBase
 {
+    /// <summary>
+    /// Gets a page of Todo Items from Data Source
+    /// </summary>
+    /// <param name="query">Paginated Params</param>
+    /// <returns>A page of Todo Items</returns>
     [HttpGet]
     public async Task<ActionResult<PaginatedList<TodoItemBriefDto>>> GetTodoItemsWithPagination([FromQuery] GetTodoItemsWithPaginationQuery query)
     {

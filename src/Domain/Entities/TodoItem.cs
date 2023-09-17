@@ -1,6 +1,6 @@
 ﻿namespace dotnet_clean_architecture.Domain.Entities;
 
-public class TodoItem : BaseAuditableEntity
+public sealed class TodoItem : BaseAuditableEntity
 {
     public int ListId { get; set; }
 

@@ -1,11 +1,14 @@
 using dotnet_clean_architecture.Infrastructure.Persistence;
+using dotnet_clean_architecture.Infrastructure;
+using dotnet_clean_architecture.Application;
+using dotnet_clean_architecture.WebUI;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddApplicationServices();
-builder.Services.AddInfrastructureServices(builder.Configuration);
-builder.Services.AddWebUIServices();
+builder.Services.AddApplicationServices()
+    .AddInfrastructureServices(builder.Configuration)
+    .AddWebUIServices();
 
 var app = builder.Build();
 
@@ -41,19 +44,14 @@ app.UseSwaggerUi3(settings =>
 
 app.UseRouting();
 
-app.UseAuthentication();
 app.UseIdentityServer();
 app.UseAuthorization();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller}/{action=Index}/{id?}");
-
-app.MapRazorPages();
-
-app.MapFallbackToFile("index.html"); ;
+app.MapControllers();
 
 app.Run();
 
-// Make the implicit Program class public so test projects can access it
+/// <summary>
+/// Make the implicit Program class public so test projects can access it
+/// </summary>
 public partial class Program { }

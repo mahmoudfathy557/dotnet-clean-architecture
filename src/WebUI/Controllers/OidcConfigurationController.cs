@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace dotnet_clean_architecture.WebUI.Controllers;
 
 [ApiExplorerSettings(IgnoreApi = true)]
-public class OidcConfigurationController : Controller
+public sealed class OidcConfigurationController : Controller
 {
     private readonly ILogger<OidcConfigurationController> logger;
 

@@ -3,7 +3,7 @@ using AutoMapper;
 
 namespace dotnet_clean_architecture.Application.Common.Mappings;
 
-public class MappingProfile : Profile
+public sealed class MappingProfile : Profile
 {
     public MappingProfile()
     {

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_clean_architecture.Application.TodoLists.Commands.CreateTodoList;
 
-public class CreateTodoListCommandValidator : AbstractValidator<CreateTodoListCommand>
+public sealed class CreateTodoListCommandValidator : AbstractValidator<CreateTodoListCommand>
 {
     private readonly IApplicationDbContext _context;
 

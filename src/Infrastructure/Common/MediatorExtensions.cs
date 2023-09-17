@@ -1,7 +1,8 @@
 ﻿using dotnet_clean_architecture.Domain.Common;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace MediatR;
+namespace dotnet_clean_architecture.Infrastructure;
 
 public static class MediatorExtensions
 {

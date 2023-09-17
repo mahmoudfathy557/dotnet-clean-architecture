@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace dotnet_clean_architecture.WebUI.Controllers;
 
 [Authorize]
-public class TodoListsController : ApiControllerBase
+public sealed class TodoListsController : ApiControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<TodosVm>> Get()

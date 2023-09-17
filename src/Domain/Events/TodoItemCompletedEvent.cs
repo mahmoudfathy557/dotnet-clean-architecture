@@ -1,6 +1,6 @@
 ﻿namespace dotnet_clean_architecture.Domain.Events;
 
-public class TodoItemCompletedEvent : BaseEvent
+public sealed class TodoItemCompletedEvent : BaseEvent
 {
     public TodoItemCompletedEvent(TodoItem item)
     {

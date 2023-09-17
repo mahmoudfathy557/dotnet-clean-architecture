@@ -2,7 +2,7 @@
 
 namespace dotnet_clean_architecture.Infrastructure.Services;
 
-public class DateTimeService : IDateTime
+public sealed class DateTimeService : IDateTime
 {
     public DateTime Now => DateTime.Now;
 }

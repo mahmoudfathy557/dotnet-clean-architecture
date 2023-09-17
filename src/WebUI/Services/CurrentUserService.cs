@@ -4,7 +4,7 @@ using dotnet_clean_architecture.Application.Common.Interfaces;
 
 namespace dotnet_clean_architecture.WebUI.Services;
 
-public class CurrentUserService : ICurrentUserService
+public sealed class CurrentUserService : ICurrentUserService
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
 

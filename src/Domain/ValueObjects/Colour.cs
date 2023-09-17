@@ -1,6 +1,6 @@
 ﻿namespace dotnet_clean_architecture.Domain.ValueObjects;
 
-public class Colour : ValueObject
+public sealed class Colour : ValueObject
 {
     static Colour()
     {

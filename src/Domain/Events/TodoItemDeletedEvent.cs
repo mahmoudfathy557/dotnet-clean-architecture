@@ -1,6 +1,6 @@
 ﻿namespace dotnet_clean_architecture.Domain.Events;
 
-public class TodoItemDeletedEvent : BaseEvent
+public sealed class TodoItemDeletedEvent : BaseEvent
 {
     public TodoItemDeletedEvent(TodoItem item)
     {

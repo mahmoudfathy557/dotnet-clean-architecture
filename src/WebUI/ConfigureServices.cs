@@ -1,13 +1,10 @@
 ﻿using dotnet_clean_architecture.Application.Common.Interfaces;
 using dotnet_clean_architecture.Infrastructure.Persistence;
-using dotnet_clean_architecture.WebUI.Filters;
 using dotnet_clean_architecture.WebUI.Services;
-using FluentValidation.AspNetCore;
-using Microsoft.AspNetCore.Mvc;
 using NSwag;
 using NSwag.Generation.Processors.Security;
 
-namespace Microsoft.Extensions.DependencyInjection;
+namespace dotnet_clean_architecture.WebUI;
 
 public static class ConfigureServices
 {
@@ -22,15 +19,7 @@ public static class ConfigureServices
         services.AddHealthChecks()
             .AddDbContextCheck<ApplicationDbContext>();
 
-        services.AddControllersWithViews(options =>
-            options.Filters.Add<ApiExceptionFilterAttribute>())
-                .AddFluentValidation(x => x.AutomaticValidationEnabled = false);
-
-        services.AddRazorPages();
-
-        // Customise default API behaviour
-        services.Configure<ApiBehaviorOptions>(options =>
-            options.SuppressModelStateInvalidFilter = true);
+        services.AddControllers();
 
         services.AddOpenApiDocument(configure =>
         {

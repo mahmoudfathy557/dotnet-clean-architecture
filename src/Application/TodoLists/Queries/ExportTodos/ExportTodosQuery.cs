@@ -6,12 +6,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_clean_architecture.Application.TodoLists.Queries.ExportTodos;
 
-public record ExportTodosQuery : IRequest<ExportTodosVm>
+public sealed record ExportTodosQuery : IRequest<ExportTodosVm>
 {
     public int ListId { get; init; }
 }
 
-public class ExportTodosQueryHandler : IRequestHandler<ExportTodosQuery, ExportTodosVm>
+internal sealed class ExportTodosQueryHandler : IRequestHandler<ExportTodosQuery, ExportTodosVm>
 {
     private readonly IApplicationDbContext _context;
     private readonly IMapper _mapper;
