@@ -2,8 +2,18 @@ using dotnet_clean_architecture.Application;
 using dotnet_clean_architecture.Infrastructure;
 using dotnet_clean_architecture.Infrastructure.Persistence;
 using dotnet_clean_architecture.WebAPI;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, configuration) =>
+{
+    configuration
+         .Enrich.FromLogContext()
+         .Enrich.WithProperty("Environment", context.HostingEnvironment.EnvironmentName)
+         .Enrich.WithProperty("Application", context.HostingEnvironment.ApplicationName)
+         .ReadFrom.Configuration(context.Configuration);
+});
 
 builder.Services.AddApplicationServices()
     .AddInfrastructureServices(builder.Configuration)
