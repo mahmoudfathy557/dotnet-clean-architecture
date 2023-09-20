@@ -2,7 +2,7 @@
 
 using dotnet_clean_architecture.Application.Common.Interfaces;
 
-namespace dotnet_clean_architecture.WebUI.Services;
+namespace dotnet_clean_architecture.WebAPI.Services;
 
 public sealed class CurrentUserService : ICurrentUserService
 {
