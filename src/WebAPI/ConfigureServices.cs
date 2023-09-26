@@ -8,8 +8,6 @@ public static class ConfigureServices
 {
     public static IServiceCollection AddWebApiServices(this IServiceCollection services)
     {
-        services.AddDatabaseDeveloperPageExceptionFilter();
-
         services.AddHttpContextAccessor();
 
         services.AddSingleton<ICurrentUserService, CurrentUserService>();
@@ -18,6 +16,9 @@ public static class ConfigureServices
             .AddDbContextCheck<ApplicationDbContext>();
 
         services.AddControllers();
+
+        services.AddAuthorization(options =>
+            options.AddPolicy("CanPurge", policy => policy.RequireRole("Administrator")));
 
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();

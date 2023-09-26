@@ -3,15 +3,17 @@ using dotnet_clean_architecture.Application.TodoItems.Commands.CreateTodoItem;
 using dotnet_clean_architecture.Application.TodoLists.Commands.CreateTodoList;
 using dotnet_clean_architecture.Domain.Entities;
 using FluentAssertions;
-using NUnit.Framework;
+using Xunit;
 
 namespace dotnet_clean_architecture.Application.IntegrationTests.TodoItems.Commands;
 
-using static Testing;
-
 public class CreateTodoItemTests : BaseTestFixture
 {
-    [Test]
+    public CreateTodoItemTests(CustomWebApplicationFactory factory) : base(factory)
+    {
+    }
+
+    [Fact]
     public async Task ShouldRequireMinimumFields()
     {
         var command = new CreateTodoItemCommand();
@@ -20,11 +22,9 @@ public class CreateTodoItemTests : BaseTestFixture
             SendAsync(command)).Should().ThrowAsync<ValidationException>();
     }
 
-    [Test]
+    [Fact]
     public async Task ShouldCreateTodoItem()
     {
-        var userId = await RunAsDefaultUserAsync();
-
         var listId = await SendAsync(new CreateTodoListCommand
         {
             Title = "New List"
@@ -43,9 +43,7 @@ public class CreateTodoItemTests : BaseTestFixture
         item.Should().NotBeNull();
         item!.ListId.Should().Be(command.ListId);
         item.Title.Should().Be(command.Title);
-        item.CreatedBy.Should().Be(userId);
         item.Created.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(10000));
-        item.LastModifiedBy.Should().Be(userId);
         item.LastModified.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(10000));
     }
 }

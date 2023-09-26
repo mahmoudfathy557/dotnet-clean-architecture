@@ -1,46 +1,21 @@
 ﻿using dotnet_clean_architecture.Application.Common.Exceptions;
-using dotnet_clean_architecture.Application.Common.Security;
 using dotnet_clean_architecture.Application.TodoLists.Commands.CreateTodoList;
 using dotnet_clean_architecture.Application.TodoLists.Commands.PurgeTodoLists;
 using dotnet_clean_architecture.Domain.Entities;
 using FluentAssertions;
-using NUnit.Framework;
+using Xunit;
 
 namespace dotnet_clean_architecture.Application.IntegrationTests.TodoLists.Commands;
 
-using static Testing;
-
 public class PurgeTodoListsTests : BaseTestFixture
 {
-    [Test]
-    public async Task ShouldDenyAnonymousUser()
+    public PurgeTodoListsTests(CustomWebApplicationFactory factory) : base(factory)
     {
-        var command = new PurgeTodoListsCommand();
-
-        command.GetType().Should().BeDecoratedWith<AuthorizeAttribute>();
-
-        var action = () => SendAsync(command);
-
-        await action.Should().ThrowAsync<UnauthorizedAccessException>();
     }
 
-    [Test]
-    public async Task ShouldDenyNonAdministrator()
-    {
-        await RunAsDefaultUserAsync();
-
-        var command = new PurgeTodoListsCommand();
-
-        var action = () => SendAsync(command);
-
-        await action.Should().ThrowAsync<ForbiddenAccessException>();
-    }
-
-    [Test]
+    [Fact]
     public async Task ShouldAllowAdministrator()
     {
-        await RunAsAdministratorAsync();
-
         var command = new PurgeTodoListsCommand();
 
         var action = () => SendAsync(command);
@@ -48,11 +23,9 @@ public class PurgeTodoListsTests : BaseTestFixture
         await action.Should().NotThrowAsync<ForbiddenAccessException>();
     }
 
-    [Test]
+    [Fact]
     public async Task ShouldDeleteAllLists()
     {
-        await RunAsAdministratorAsync();
-
         await SendAsync(new CreateTodoListCommand
         {
             Title = "New List #1"

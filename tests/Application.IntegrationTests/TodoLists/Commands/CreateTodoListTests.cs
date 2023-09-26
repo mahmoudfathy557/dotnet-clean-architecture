@@ -2,22 +2,24 @@
 using dotnet_clean_architecture.Application.TodoLists.Commands.CreateTodoList;
 using dotnet_clean_architecture.Domain.Entities;
 using FluentAssertions;
-using NUnit.Framework;
+using Xunit;
 
 namespace dotnet_clean_architecture.Application.IntegrationTests.TodoLists.Commands;
 
-using static Testing;
-
 public class CreateTodoListTests : BaseTestFixture
 {
-    [Test]
+    public CreateTodoListTests(CustomWebApplicationFactory factory) : base(factory)
+    {
+    }
+
+    [Fact]
     public async Task ShouldRequireMinimumFields()
     {
         var command = new CreateTodoListCommand();
         await FluentActions.Invoking(() => SendAsync(command)).Should().ThrowAsync<ValidationException>();
     }
 
-    [Test]
+    [Fact]
     public async Task ShouldRequireUniqueTitle()
     {
         await SendAsync(new CreateTodoListCommand
@@ -34,11 +36,9 @@ public class CreateTodoListTests : BaseTestFixture
             SendAsync(command)).Should().ThrowAsync<ValidationException>();
     }
 
-    [Test]
+    [Fact]
     public async Task ShouldCreateTodoList()
     {
-        var userId = await RunAsDefaultUserAsync();
-
         var command = new CreateTodoListCommand
         {
             Title = "Tasks"
@@ -50,7 +50,6 @@ public class CreateTodoListTests : BaseTestFixture
 
         list.Should().NotBeNull();
         list!.Title.Should().Be(command.Title);
-        list.CreatedBy.Should().Be(userId);
         list.Created.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(10000));
     }
 }

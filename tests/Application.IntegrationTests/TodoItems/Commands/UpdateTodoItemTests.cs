@@ -4,26 +4,26 @@ using dotnet_clean_architecture.Application.TodoItems.Commands.UpdateTodoItem;
 using dotnet_clean_architecture.Application.TodoLists.Commands.CreateTodoList;
 using dotnet_clean_architecture.Domain.Entities;
 using FluentAssertions;
-using NUnit.Framework;
+using Xunit;
 
 namespace dotnet_clean_architecture.Application.IntegrationTests.TodoItems.Commands;
 
-using static Testing;
-
 public class UpdateTodoItemTests : BaseTestFixture
 {
-    [Test]
+    public UpdateTodoItemTests(CustomWebApplicationFactory factory) : base(factory)
+    {
+    }
+
+    [Fact]
     public async Task ShouldRequireValidTodoItemId()
     {
         var command = new UpdateTodoItemCommand { Id = 99, Title = "New Title" };
         await FluentActions.Invoking(() => SendAsync(command)).Should().ThrowAsync<NotFoundException>();
     }
 
-    [Test]
+    [Fact]
     public async Task ShouldUpdateTodoItem()
     {
-        var userId = await RunAsDefaultUserAsync();
-
         var listId = await SendAsync(new CreateTodoListCommand
         {
             Title = "New List"
@@ -47,8 +47,6 @@ public class UpdateTodoItemTests : BaseTestFixture
 
         item.Should().NotBeNull();
         item!.Title.Should().Be(command.Title);
-        item.LastModifiedBy.Should().NotBeNull();
-        item.LastModifiedBy.Should().Be(userId);
         item.LastModified.Should().NotBeNull();
         item.LastModified.Should().BeCloseTo(DateTime.Now, TimeSpan.FromMilliseconds(10000));
     }

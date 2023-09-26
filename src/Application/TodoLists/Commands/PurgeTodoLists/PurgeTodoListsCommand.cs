@@ -1,11 +1,8 @@
 ﻿using dotnet_clean_architecture.Application.Common.Interfaces;
-using dotnet_clean_architecture.Application.Common.Security;
 using MediatR;
 
 namespace dotnet_clean_architecture.Application.TodoLists.Commands.PurgeTodoLists;
 
-[Authorize(Roles = "Administrator")]
-[Authorize(Policy = "CanPurge")]
 public sealed record PurgeTodoListsCommand : IRequest;
 
 internal sealed class PurgeTodoListsCommandHandler : IRequestHandler<PurgeTodoListsCommand>

@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace dotnet_clean_architecture.WebUI.Controllers;
 
-[Authorize]
 public sealed class TodoListsController : ApiControllerBase
 {
     [HttpGet]

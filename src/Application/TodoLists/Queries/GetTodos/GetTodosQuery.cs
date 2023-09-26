@@ -1,14 +1,12 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using dotnet_clean_architecture.Application.Common.Interfaces;
-using dotnet_clean_architecture.Application.Common.Security;
 using dotnet_clean_architecture.Domain.Enums;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_clean_architecture.Application.TodoLists.Queries.GetTodos;
 
-[Authorize]
 public sealed record GetTodosQuery : IRequest<TodosVm>;
 
 internal sealed class GetTodosQueryHandler : IRequestHandler<GetTodosQuery, TodosVm>

@@ -9,7 +9,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace dotnet_clean_architecture.WebUI.Controllers;
 
-[Authorize]
 public sealed class TodoItemsController : ApiControllerBase
 {
     /// <summary>

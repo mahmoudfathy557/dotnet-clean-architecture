@@ -3,22 +3,24 @@ using dotnet_clean_architecture.Application.TodoLists.Commands.CreateTodoList;
 using dotnet_clean_architecture.Application.TodoLists.Commands.DeleteTodoList;
 using dotnet_clean_architecture.Domain.Entities;
 using FluentAssertions;
-using NUnit.Framework;
+using Xunit;
 
 namespace dotnet_clean_architecture.Application.IntegrationTests.TodoLists.Commands;
 
-using static Testing;
-
 public class DeleteTodoListTests : BaseTestFixture
 {
-    [Test]
+    public DeleteTodoListTests(CustomWebApplicationFactory factory) : base(factory)
+    {
+    }
+
+    [Fact]
     public async Task ShouldRequireValidTodoListId()
     {
         var command = new DeleteTodoListCommand(99);
         await FluentActions.Invoking(() => SendAsync(command)).Should().ThrowAsync<NotFoundException>();
     }
 
-    [Test]
+    [Fact]
     public async Task ShouldDeleteTodoList()
     {
         var listId = await SendAsync(new CreateTodoListCommand
